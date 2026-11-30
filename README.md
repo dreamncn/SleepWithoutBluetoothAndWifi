@@ -41,6 +41,21 @@ chmod +x ./install.sh
 
 ![image-20220422213555172](https://cdn.jsdelivr.net/gh/dreamncn/picBed@master/uPic/2022_04_22_21_35_55_1650634555_1650634555670_01k29l.png)
 
+### 蓝牙无法开关？
+
+在较新的 macOS 上，`blueutil` 没有蓝牙权限时**不会报错**，而是静默失败：
+
+- `blueutil -p` 永远输出 `0`（即使蓝牙实际是开着的）
+- `blueutil -p 0` / `blueutil -p 1` 没有任何效果
+- `blueutil --paired` 输出为空
+
+解决方法：在「系统设置 → 隐私与安全性 → 蓝牙」中，
+
+- 勾选（或用 `+` 添加）`sleepwatcher`，休眠/唤醒时才能控制蓝牙
+- 如果要在终端里手动测试 `blueutil`，还需要勾选你使用的终端 App（如 终端 / iTerm），然后**完全退出并重新打开终端**
+
+可以用 `system_profiler SPBluetoothDataType | grep State` 查看蓝牙的真实状态，与 `blueutil -p` 的输出对比。
+
 ## 卸载
 
 ```
